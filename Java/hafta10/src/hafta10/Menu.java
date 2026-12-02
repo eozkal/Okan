@@ -58,6 +58,7 @@ public class Menu {
 				break;
 			case 5:
 				System.exit(0);
+				scanner.close();
 			
 			}
 			
