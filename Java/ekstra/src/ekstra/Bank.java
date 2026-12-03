@@ -13,7 +13,7 @@ public class Bank {
 		String şifre[] = new String[müşteriSayısı];
 		float bakiye[] = new float[müşteriSayısı];
 		float mevduatBakiye[] = new float[müşteriSayısı];
-		byte müşteriNumarası;
+		int müşteriNumarası;
 
 		System.out.println("Adınızı giriniz.");
 		String adGiriş = scanner.next();
@@ -34,12 +34,18 @@ public class Bank {
 			}
 		}
 
-		if (!müşteriBulundu && add(ad, "") == null) {
+		if (!müşteriBulundu && bul(ad, null) == -1) {
 			if (EH("Adınıza bir hesap bulunamadı. Yeni bir hesap oluşturmak ister misiniz? (E/H)")) {
 				System.out.println("Adınız nedir?");
-				
+				String yeniAd = scanner.next();
+				ad[bul(ad, null)] = yeniAd;
+				System.out.println("Şifreniz ne olsun?");
+				şifre[bul(ad, null)] = scanner.next();
+				System.out.println("Hoşgeldiniz, " + ad);
+				müşteriNumarası = bul(ad, yeniAd);
 			}
 		} else {
+			
 
 		}
 
@@ -65,14 +71,13 @@ public class Bank {
 
 	}
 
-	public static String[] add(String[] array, String item) {
+	public static int bul(String[] array, String value) {
 		for (int i = 0; i < array.length; i++) {
-			if (array[i] == null) { // null olan en küçük indekse veriyi gir.
-				array[i] = item;
-				return array;
+			if (array[i].equalsFoldCase(value)) { // value olan en küçük indeksi döndür.
+				return i;
 			}
 		}
-		return null; // Array doluysa null döndür.
+		return -1; // Array doluysa -1 döndür.
 	}
 	
 	public static boolean EH(String ilk) {
