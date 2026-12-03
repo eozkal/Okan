@@ -5,8 +5,6 @@ import java.util.Scanner;
 public class Bank {
 
 	public static void main(String[] args) {
-		String[] a = new String[3];
-		a = (String[]) insert(a, "1");
 		Scanner scanner = new Scanner(System.in);
 		System.out.println("Kaç müşteri kabul edilsin? (menüler için çıkış = \".\"");
 		byte müşteriSayısı = scanner.nextByte();
@@ -36,11 +34,10 @@ public class Bank {
 			}
 		}
 
-		if (!müşteriBulundu && !dolu(ad)) {
-			System.out.println("Adınıza bir hesap bulunamadı. Yeni bir hesap oluşturmak ister misiniz?");
-			if (scanner.next().equalsIgnoreCase("E")) {
-				System.out.println();
-
+		if (!müşteriBulundu && add(ad, "") == null) {
+			if (EH("Adınıza bir hesap bulunamadı. Yeni bir hesap oluşturmak ister misiniz? (E/H)")) {
+				System.out.println("Adınız nedir?");
+				
 			}
 		} else {
 
@@ -68,23 +65,27 @@ public class Bank {
 
 	}
 
-	public static boolean dolu(Object[] array) { // Bu metot için sadece f'in float veya null tipli olmasının nasıl ele
-													// alınması gerektiği AI ile araştırılmıştır.
-		for (Object f : array) {
-			if (f == null)
-				return false;
-		}
-		return true;
-	}
-	
-	public static Object[] insert(Object[] array, Object item) {
+	public static String[] add(String[] array, String item) {
 		for (int i = 0; i < array.length; i++) {
-			if (array[i] == null) {
+			if (array[i] == null) { // null olan en küçük indekse veriyi gir.
 				array[i] = item;
-				return (Object[]) array[i];
+				return array;
 			}
 		}
-		return null;
+		return null; // Array doluysa null döndür.
+	}
+	
+	public static boolean EH(String ilk) {
+		Scanner scanner = new Scanner(System.in);
+		String input = ""; 
+		System.out.println(ilk); // İlk prompt ile sor, hatalıysa döngüde sor.
+		input = scanner.next().toLowerCase();
+		while (!(input.equals("e") || input.equals("h"))) {
+			System.out.println("Yanlış girdi. Yeniden deneyin. (E/H)");
+			input = scanner.next().toLowerCase();
+		}
+		if (input.equals("e")) return true;
+		return false;
 	}
 
 }
