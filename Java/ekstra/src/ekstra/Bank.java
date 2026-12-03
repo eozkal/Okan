@@ -5,9 +5,12 @@ import java.util.Scanner;
 public class Bank {
 
 	public static void main(String[] args) {
+		String[] a = new String[3];
+		a = (String[]) insert(a, "1");
 		Scanner scanner = new Scanner(System.in);
 		System.out.println("Kaç müşteri kabul edilsin? (menüler için çıkış = \".\"");
 		byte müşteriSayısı = scanner.nextByte();
+		boolean müşteriBulundu = false;
 		String ad[] = new String[müşteriSayısı];
 		String şifre[] = new String[müşteriSayısı];
 		float bakiye[] = new float[müşteriSayısı];
@@ -19,6 +22,7 @@ public class Bank {
 		String şifreGiriş = scanner.next();
 		for (byte i = 0; i < müşteriSayısı; i++) {
 			if (ad[i].equalsIgnoreCase(adGiriş)) {
+				müşteriBulundu = true;
 				do {
 					System.out.println("Şifrenizi giriniz.");
 					if (şifreGiriş.equals(şifreGiriş)) {
@@ -32,9 +36,10 @@ public class Bank {
 			}
 		}
 
-		if (dolu(ad)) {
+		if (!müşteriBulundu && !dolu(ad)) {
 			System.out.println("Adınıza bir hesap bulunamadı. Yeni bir hesap oluşturmak ister misiniz?");
 			if (scanner.next().equalsIgnoreCase("E")) {
+				System.out.println();
 
 			}
 		} else {
@@ -63,11 +68,23 @@ public class Bank {
 
 	}
 
-	public static boolean dolu(Object[] array) { // Bu metot için sadece f'in float veya null tipli olmasının nasıl ele alınması gerektiği AI ile araştırılmıştır.
+	public static boolean dolu(Object[] array) { // Bu metot için sadece f'in float veya null tipli olmasının nasıl ele
+													// alınması gerektiği AI ile araştırılmıştır.
 		for (Object f : array) {
-			if (f == null) return false;
+			if (f == null)
+				return false;
 		}
 		return true;
+	}
+	
+	public static Object[] insert(Object[] array, Object item) {
+		for (int i = 0; i < array.length; i++) {
+			if (array[i] == null) {
+				array[i] = item;
+				return (Object[]) array[i];
+			}
+		}
+		return null;
 	}
 
 }
